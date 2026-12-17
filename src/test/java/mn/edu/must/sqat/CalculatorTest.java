@@ -86,6 +86,14 @@ class CalculatorTest {
     @Test
     @DisplayName("divide: 0-д хуваахад exception")
     void divideByZeroThrows() {
-        assertThrows(IllegalArgumentException.class, () -> calc.divide(1, 0));
+        IllegalArgumentException ex =
+            assertThrows(IllegalArgumentException.class, () -> calc.divide(1, 0));
+        assertEquals("0-д хуваах боломжгүй", ex.getMessage());
+    }
+
+    @Test
+    @DisplayName("divide: MIN_VALUE / -1 нь int-ээс хэтэрч MIN_VALUE буцаана (BVA)")
+    void divideMinValueByMinusOneOverflows() {
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
     }
 }

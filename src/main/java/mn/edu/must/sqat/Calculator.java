@@ -3,8 +3,7 @@ package mn.edu.must.sqat;
 /**
  * Лаб 15 — Энгийн тооны машин.
  *
- * <p>Эхлэлийн код: add, subtract бэлэн байгаа.
- * PR #1-ээр multiply, divide-ыг тесттэй нь хамт нэмнэ.</p>
+ * <p>Бүхэл (int) тооны нэмэх, хасах, үржих, хуваах үйлдлүүд.</p>
  */
 public final class Calculator {
 
@@ -18,13 +17,20 @@ public final class Calculator {
         return a - b;
     }
 
-    /** Хоёр тооны үржвэр. */
+    /**
+     * Хоёр тооны үржвэр.
+     *
+     * <p>Үр дүн int-ийн хязгаараас хэтэрвэл exception шидэхгүй, Java-гийн int үржвэрийн адил
+     * тойрч буруу утга буцаана (жишээ нь Integer.MAX_VALUE * 2 = -2).</p>
+     */
     public int multiply(int a, int b) {
         return a * b;
     }
 
     /**
      * Бүхэл тоон хуваалт: бутархай хэсгийг 0 рүү таслана (жишээ нь -7 / 2 = -3).
+     *
+     * <p>Integer.MIN_VALUE / -1 нь int-д багтахгүй тул Integer.MIN_VALUE хэвээр буцна.</p>
      *
      * @throws IllegalArgumentException хуваагч b нь 0 үед
      */
