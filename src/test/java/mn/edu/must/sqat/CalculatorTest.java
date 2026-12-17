@@ -44,6 +44,7 @@ class CalculatorTest {
     @DisplayName("multiply: 0-ээр үржүүлэх")
     void multiplyByZero() {
         assertEquals(0, calc.multiply(5, 0));
+        assertEquals(0, calc.multiply(0, 5));
     }
 
     @Test
@@ -56,6 +57,12 @@ class CalculatorTest {
     @DisplayName("multiply: хоёр сөрөг тооны үржвэр эерэг")
     void multiplyTwoNegatives() {
         assertEquals(12, calc.multiply(-3, -4));
+    }
+
+    @Test
+    @DisplayName("multiply: int-ээс хэтрэхэд тойрсон утга буцаана (BVA)")
+    void multiplyOverflowWrapsAround() {
+        assertEquals(-2, calc.multiply(Integer.MAX_VALUE, 2));
     }
 
     @Test
