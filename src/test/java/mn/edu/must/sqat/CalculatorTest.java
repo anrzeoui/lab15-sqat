@@ -88,7 +88,7 @@ class CalculatorTest {
     void divideByZeroThrows() {
         IllegalArgumentException ex =
             assertThrows(IllegalArgumentException.class, () -> calc.divide(1, 0));
-        assertEquals("0-д хуваах боломжгүй", ex.getMessage());
+        assertEquals("0-д хуваах боломжгүй: a = 1", ex.getMessage());
     }
 
     @Test
